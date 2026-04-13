@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  font-family: 'Quicksand', 'Outfit', system-ui, sans-serif;
+  line-height: 1.6;
+  font-weight: 500;
+
+  /* Neon Colors */
+  --neon-cyan: #00f2ff;
+  --neon-orange: #ff8c00;
+  --neon-green: #39ff14;
+  --neon-purple: #bc13fe;
+  --neon-pink: #ff00ff;
+  --neon-yellow: #ffff00;
+  --neon-red: #ff0033;
+  --neon-white: #ffffff;
+
+  /* Premium Brand Colors */
+  --lilac: #C8A2C8;
+  --powder-pink: #FFD1DC;
+  --brand-orange: #FF8C00;
+  --deep-bg: #050505;
+
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: var(--deep-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+
+a:hover {
+  /* color: #535bf2; */
+  color: var(--neon-orange);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: block;
+  min-width: 320px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 3.2em;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+button:hover {
+  border-color: #646cff;
+}
+
+/* .logo {
+  position: absolute;
+  inset: -.1rem;
+  background: var(--bs-body-bg);
+  animation: text-rotation 8s linear infinite;
+} */
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* Neon Utilities */
+.neon-border-cyan {
+  border: 1px solid var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+
+.neon-border-orange {
+  border: 1px solid var(--neon-orange);
+  box-shadow: 0 0 15px rgba(255, 140, 0, 0.3);
+}
+
+.neon-border-green {
+  border: 1px solid var(--neon-green);
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+}
+
+.neon-border-purple {
+  border: 1px solid var(--neon-purple);
+  box-shadow: 0 0 15px rgba(188, 19, 254, 0.3);
+}
+
+.neon-border-pink {
+  border: 1px solid var(--neon-pink);
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+}
+
+.neon-border-yellow {
+  border: 1px solid var(--neon-yellow);
+  box-shadow: 0 0 15px rgba(255, 255, 0, 0.3);
+}
+
+/* Text Shine Effect */
+@keyframes textShine {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-shine {
+  background-size: 200% auto;
+  animation: textShine 4s linear infinite;
+}
+
+/* Star Glow Effect */
+@keyframes starGlow {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    transform: scale(1);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 1));
+    transform: scale(1.1);
+  }
+}
+
+.star-glow {
+  animation: starGlow 2s ease-in-out infinite;
+}
+
+/* Mesh Gradient Animation */
+.mesh-gradient {
+  background-color: #050505;
+  background-image:
+    radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 0.15) 0, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 0.15) 0, transparent 50%);
+  position: relative;
+  overflow: hidden;
+}
+
+.mesh-gradient::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(200, 162, 200, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+
+  a:hover {
+    color: #747bff;
+  }
+
+  button {
+    background-color: #f9f9f9;
+  }
+}
